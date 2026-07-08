@@ -1,0 +1,10 @@
+{
+  "name": "nocturne",
+  "version": "2.0.0",
+  "private": true,
+  "description": "A generic, soothing night mode (warm dark + blue-light) Chrome/Edge extension.",
+  "scripts": {
+    "test": "node test/color.test.js && node test/engine.test.js",
+    "icons": "node tools/generate-icons.js"
+  }
+}

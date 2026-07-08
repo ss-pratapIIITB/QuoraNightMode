@@ -1,27 +1,52 @@
- {
-    "name": "Read in peace project",
-    "version": "1.0",
-    "description": "Hides the header in quora and makes it more eyes friendly",
-    "permissions": ["activeTab", "declarativeContent", "storage"],
-    "background": {
-        "scripts": ["background.js"],
-        "persistent": false
-      },
-    "page_action": {
-    "default_popup": "popup.html",
+{
+  "manifest_version": 3,
+  "name": "Nocturne — Night Mode for the Web",
+  "version": "2.0.0",
+  "description": "A soothing, universal night mode. Warm dark reading and blue-light control on any page — hue-preserving, image-safe.",
+  "permissions": ["storage", "scripting"],
+  "host_permissions": ["<all_urls>"],
+  "background": {
+    "service_worker": "src/background/service-worker.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "all_frames": true,
+      "match_about_blank": true,
+      "run_at": "document_start",
+      "js": [
+        "src/content/fouc.js",
+        "src/engine/color.js",
+        "src/common/settings.js",
+        "src/engine/css.js",
+        "src/content/content.js"
+      ]
+    }
+  ],
+  "action": {
+    "default_popup": "src/popup/popup.html",
+    "default_title": "Nocturne",
     "default_icon": {
-        "16": "images/get_started16.png",
-        "32": "images/get_started32.png",
-        "48": "images/get_started48.png",
-        "128": "images/get_started128.png"
-      }
-    },
-    "icons": {
-        "16": "images/get_started16.png",
-        "32": "images/get_started32.png",
-        "48": "images/get_started48.png",
-        "128": "images/get_started128.png"
-      },
-    "options_page": "options.html",
-    "manifest_version": 2
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "options_ui": {
+    "page": "src/options/options.html",
+    "open_in_tab": true
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "commands": {
+    "toggle-nocturne": {
+      "suggested_key": { "default": "Alt+Shift+N" },
+      "description": "Cycle Nocturne mode (dark → warm → off)"
+    }
   }
+}

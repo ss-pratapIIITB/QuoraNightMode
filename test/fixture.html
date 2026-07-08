@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Nocturne QA fixture</title>
+  <style>
+    :root { --brand: #1a54c8; --surface: #ffffff; --ink: #111111; }
+    body { font-family: Georgia, serif; background: var(--surface); color: var(--ink); margin: 0; }
+    header { background: var(--brand); color: #fff; padding: 24px; }
+    main { max-width: 720px; margin: 0 auto; padding: 24px; }
+    .card { background: #f5f5f5; border: 1px solid #ddd; border-radius: 8px; padding: 16px; margin: 16px 0;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.15); }
+    .grad { height: 80px; border-radius: 8px; background: linear-gradient(90deg, #ffffff 0%, #1a54c8 100%); }
+    a { color: #0645ad; }
+    code { background: #eaeaea; padding: 2px 6px; border-radius: 4px; }
+    .swatches span { display: inline-block; width: 40px; height: 40px; border-radius: 6px; }
+    button { background: #1a54c8; color: #fff; border: none; padding: 8px 16px; border-radius: 6px; }
+    input { border: 1px solid #ccc; padding: 6px 10px; border-radius: 6px; }
+  </style>
+</head>
+<body>
+  <header><h1>Nocturne QA fixture</h1><p>Everything below should stay readable and hue-consistent in warm-dark mode.</p></header>
+  <main>
+    <div class="card">
+      <h2>Text &amp; links</h2>
+      <p>Body copy with a <a href="#">hyperlink</a> and some <code>inline code</code>. Black text should become
+         warm off-white; the page white should become a soft dark.</p>
+    </div>
+
+    <div class="card">
+      <h2>Inline styles (hardest case)</h2>
+      <p style="background:#fffbe6; color:#663300; padding:10px; border:1px solid #e0c060;">
+        This paragraph is styled entirely with an <em>inline</em> <code>style=""</code> attribute.</p>
+    </div>
+
+    <div class="card">
+      <h2>Gradient (color stops only, structure preserved)</h2>
+      <div class="grad"></div>
+    </div>
+
+    <div class="card">
+      <h2>Images must NOT be inverted</h2>
+      <svg width="120" height="60"><rect width="120" height="60" fill="#e0533a"/><circle cx="30" cy="30" r="20" fill="#ffd000"/></svg>
+      <p>The photo/logo colors above should look exactly as authored.</p>
+    </div>
+
+    <div class="card">
+      <h2>Form controls</h2>
+      <input placeholder="type here…"> <button>Submit</button>
+    </div>
+
+    <div class="card">
+      <h2>CSS custom-property theme</h2>
+      <div class="swatches">
+        <span style="background:var(--brand)"></span>
+        <span style="background:var(--surface); border:1px solid #ccc"></span>
+        <span style="background:var(--ink)"></span>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Shadow DOM</h2>
+      <div id="host"></div>
+    </div>
+
+    <div class="card">
+      <h2>Dynamically inserted node (MutationObserver)</h2>
+      <div id="late"></div>
+    </div>
+  </main>
+  <script>
+    // shadow DOM with its own light styles
+    var sr = document.getElementById('host').attachShadow({ mode: 'open' });
+    sr.innerHTML = '<style>.box{background:#fff;color:#000;padding:12px;border:1px solid #ccc;border-radius:6px}</style>' +
+                   '<div class="box">Inside shadow root — should also go dark.</div>';
+    // late insertion after 1.5s
+    setTimeout(function () {
+      var d = document.createElement('div');
+      d.style.cssText = 'background:#ffffff;color:#000;padding:12px;border:1px solid #ccc;border-radius:6px';
+      d.textContent = 'Inserted after load — the observer should theme this too.';
+      document.getElementById('late').appendChild(d);
+    }, 1500);
+  </script>
+</body>
+</html>

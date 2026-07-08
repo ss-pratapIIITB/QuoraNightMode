@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Nocturne settings</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <main>
+    <h1><span class="logo">&#9790;</span> Nocturne</h1>
+    <p class="tag">A generic, soothing night mode for every page &mdash; warm dark reading and blue-light control.</p>
+
+    <section>
+      <h2>Default mode</h2>
+      <p class="hint">Applied to sites without their own override.</p>
+      <div class="segmented" id="globalMode">
+        <button data-mode="dark">Warm dark</button>
+        <button data-mode="warm">Blue-light only</button>
+        <button data-mode="off">Off</button>
+      </div>
+    </section>
+
+    <section>
+      <h2>Feel</h2>
+      <label class="row"><span>Warmth</span><input type="range" id="warmth" min="0" max="100"><output id="warmthOut"></output></label>
+      <label class="row"><span>Brightness</span><input type="range" id="brightness" min="50" max="100"><output id="brightnessOut"></output></label>
+      <label class="row"><span>Contrast</span><input type="range" id="contrast" min="85" max="115"><output id="contrastOut"></output></label>
+      <label class="row"><span>Dim images</span><input type="range" id="dimImages" min="0" max="40"><output id="dimImagesOut"></output></label>
+    </section>
+
+    <section>
+      <h2>Schedule</h2>
+      <label class="check"><input type="checkbox" id="schedEnabled"> Only enable at night</label>
+      <div class="times">
+        <label>From <input type="time" id="schedFrom"></label>
+        <label>To <input type="time" id="schedTo"></label>
+      </div>
+    </section>
+
+    <section>
+      <h2>Per-site overrides</h2>
+      <p class="hint" id="noSites">None yet. Use the popup's Auto/Dark/Warm/Off buttons on any site.</p>
+      <ul id="siteList"></ul>
+    </section>
+
+    <section class="danger">
+      <button id="reset" class="ghost">Reset all settings</button>
+      <span class="saved" id="saved">Saved</span>
+    </section>
+  </main>
+
+  <script src="../common/settings.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>

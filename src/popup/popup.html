@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <span class="logo" aria-hidden="true">&#9790;</span>
+    <div>
+      <h1>Nocturne</h1>
+      <p class="site" id="site">this page</p>
+    </div>
+    <label class="master" title="Enable everywhere">
+      <input type="checkbox" id="master">
+      <span class="track"><span class="thumb"></span></span>
+    </label>
+  </header>
+
+  <section class="modes" id="modes" aria-label="Mode for this site">
+    <button class="mode" data-mode="auto">Auto</button>
+    <button class="mode" data-mode="dark">Dark</button>
+    <button class="mode" data-mode="warm">Warm</button>
+    <button class="mode" data-mode="off">Off</button>
+  </section>
+
+  <section class="sliders">
+    <label class="row">
+      <span>Warmth</span>
+      <input type="range" id="warmth" min="0" max="100" step="1">
+      <output id="warmthOut"></output>
+    </label>
+    <label class="row">
+      <span>Brightness</span>
+      <input type="range" id="brightness" min="50" max="100" step="1">
+      <output id="brightnessOut"></output>
+    </label>
+    <label class="row">
+      <span>Dim images</span>
+      <input type="range" id="dimImages" min="0" max="40" step="1">
+      <output id="dimImagesOut"></output>
+    </label>
+  </section>
+
+  <footer>
+    <button id="options" class="link">Schedule &amp; all-site settings &rsaquo;</button>
+  </footer>
+
+  <script src="../common/settings.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
